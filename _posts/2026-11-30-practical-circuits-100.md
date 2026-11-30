@@ -15,6 +15,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 1. 低压差线性稳压器（LDO）
 
+![低压差线性稳压器（LDO）原理图](/assets/images/circuits-100/svg/01-ldo.svg)
+
+![低压差线性稳压器（LDO）工作示意](/assets/images/circuits-100/gif/01-ldo.gif)
+
 **作用：** 把较高直流电压线性降至较低、较干净的电压。
 
 **用途：** 模拟、传感器、MCU 核与摄像头模组等低噪声电源。
@@ -24,6 +28,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 压差越大发热越大，P=(Vin−Vout)×I。输出电容须满足手册 ESR 要求；PSRR 随频率下降，高频仍靠电容和布局。
 
 ### 2. 降压开关稳压器（Buck）
+
+![降压开关稳压器（Buck）原理图](/assets/images/circuits-100/svg/02-buck.svg)
+
+![降压开关稳压器（Buck）工作示意](/assets/images/circuits-100/gif/02-buck.gif)
 
 **作用：** 以开关方式把较高直流电压高效降到较低电压。
 
@@ -35,6 +43,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 3. 升压开关稳压器（Boost）
 
+![升压开关稳压器（Boost）原理图](/assets/images/circuits-100/svg/03-boost.svg)
+
+![升压开关稳压器（Boost）工作示意](/assets/images/circuits-100/gif/03-boost.gif)
+
 **作用：** 把较低直流电压升到较高电压。
 
 **用途：** 单节锂电升 5V、LED 串、USB OTG 供电。
@@ -44,6 +56,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 输出侧二极管和电容承受脉冲电流。关断时负载仍可能经电感+二极管看到 Vin。要核算电感饱和和启动电流。
 
 ### 4. 升降压稳压器（Buck-Boost）
+
+![升降压稳压器（Buck-Boost）原理图](/assets/images/circuits-100/svg/04-buck-boost.svg)
+
+![升降压稳压器（Buck-Boost）工作示意](/assets/images/circuits-100/gif/04-buck-boost.gif)
 
 **作用：** 输入可高于或低于输出时仍保持稳定输出。
 
@@ -55,6 +71,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 5. DCDC 后接 LDO 级联
 
+![DCDC 后接 LDO 级联原理图](/assets/images/circuits-100/svg/05-dcdc-ldo.svg)
+
+![DCDC 后接 LDO 级联工作示意](/assets/images/circuits-100/gif/05-dcdc-ldo.gif)
+
 **作用：** 先高效降压再线性滤波，兼顾效率与噪声。
 
 **用途：** 摄像头模拟/PLL、RF、音频 AVDD。
@@ -64,6 +84,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** LDO 压差留 0.3–1V 才有实用 PSRR。两级都要去耦；DCDC 开关频率要避开敏感频段。
 
 ### 6. LC / π 型 EMI 滤波
+
+![LC / π 型 EMI 滤波原理图](/assets/images/circuits-100/svg/06-lc-pi-emi.svg)
+
+![LC / π 型 EMI 滤波工作示意](/assets/images/circuits-100/gif/06-lc-pi-emi.gif)
 
 **作用：** 抑制电源线上的传导骚扰和高频噪声。
 
@@ -75,6 +99,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 7. RC 后级滤波
 
+![RC 后级滤波原理图](/assets/images/circuits-100/svg/07-rc-post-filter.svg)
+
+![RC 后级滤波工作示意](/assets/images/circuits-100/gif/07-rc-post-filter.gif)
+
 **作用：** 对已稳压轨道做简单低通，去掉残余纹波。
 
 **用途：** ADC 参考、麦克风偏置、轻载模拟电源。
@@ -84,6 +112,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** R 上有压降和热噪声，只适合小电流。C 越大截止越低，但启动变慢。
 
 ### 8. 电源监控 / 上电复位（POR）
+
+![电源监控 / 上电复位（POR）原理图](/assets/images/circuits-100/svg/08-por.svg)
+
+![电源监控 / 上电复位（POR）工作示意](/assets/images/circuits-100/gif/08-por.gif)
 
 **作用：** 电压未达到阈值时保持复位，达到后延迟释放。
 
@@ -95,6 +127,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 9. 软启动 / 浪涌限制
 
+![软启动 / 浪涌限制原理图](/assets/images/circuits-100/svg/09-soft-start.svg)
+
+![软启动 / 浪涌限制工作示意](/assets/images/circuits-100/gif/09-soft-start.gif)
+
 **作用：** 限制上电时输入电容的充电电流。
 
 **用途：** 热插拔、USB 插拔、大电容负载上电。
@@ -104,6 +140,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** MOS 工作在线性区会发热，要算 SOA。RC 决定电流峰值。NTC 热态电阻低，短时断电再上电保护变弱。
 
 ### 10. 负载开关（PMOS）
+
+![负载开关（PMOS）原理图](/assets/images/circuits-100/svg/10-load-switch.svg)
+
+![负载开关（PMOS）工作示意](/assets/images/circuits-100/gif/10-load-switch.gif)
 
 **作用：** 用 GPIO 控制一路电源的通断。
 
@@ -115,6 +155,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 11. 理想二极管 / 电源或接（OR-ing）
 
+![理想二极管 / 电源或接（OR-ing）原理图](/assets/images/circuits-100/svg/11-ideal-diode.svg)
+
+![理想二极管 / 电源或接（OR-ing）工作示意](/assets/images/circuits-100/gif/11-ideal-diode.gif)
+
 **作用：** 多路电源自动切换且压降远小于普通二极管。
 
 **用途：** USB 与电池、主电与备份、双 Type-C 进电。
@@ -124,6 +168,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 肖特基或接简单但发热和压降较大。理想二极管要注意反向阻断与快速关断，防止倒灌。
 
 ### 12. 分流电阻电流检测
+
+![分流电阻电流检测原理图](/assets/images/circuits-100/svg/12-shunt-sense.svg)
+
+![分流电阻电流检测工作示意](/assets/images/circuits-100/gif/12-shunt-sense.gif)
 
 **作用：** 用小电阻把电流变成电压再放大。
 
@@ -135,6 +183,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 13. USB 5V 输入通路
 
+![USB 5V 输入通路原理图](/assets/images/circuits-100/svg/13-usb-5v-input.svg)
+
+![USB 5V 输入通路工作示意](/assets/images/circuits-100/gif/13-usb-5v-input.gif)
+
 **作用：** 从 VBUS 引入 5V，并做过流、ESD 与滤波。
 
 **用途：** USB 供电设备、UVC 摄像头、调试口供电。
@@ -144,6 +196,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** VBUS 先防护再进稳压。热插拔浪涌要限制。屏蔽壳与信号地按 ESD/EMI 策略连接。
 
 ### 14. 锂离子电池线性充电
+
+![锂离子电池线性充电原理图](/assets/images/circuits-100/svg/14-li-ion-charger.svg)
+
+![锂离子电池线性充电工作示意](/assets/images/circuits-100/gif/14-li-ion-charger.gif)
 
 **作用：** 对单节锂电做预充、恒流、恒压和截止。
 
@@ -155,6 +211,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 15. 欠压锁定（UVLO）
 
+![欠压锁定（UVLO）原理图](/assets/images/circuits-100/svg/15-uvlo.svg)
+
+![欠压锁定（UVLO）工作示意](/assets/images/circuits-100/gif/15-uvlo.gif)
+
 **作用：** 输入过低时关断后级，电压恢复后再允许工作。
 
 **用途：** 车载 12V、电池供电系统，避免 MCU 在低压下乱跑。
@@ -164,6 +224,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 阈值要有迟滞，防止临界振荡。分压电阻功耗与精度折中；可接 DCDC 的 EN 脚。
 
 ### 16. 电荷泵（电压倍压）
+
+![电荷泵（电压倍压）原理图](/assets/images/circuits-100/svg/16-charge-pump.svg)
+
+![电荷泵（电压倍压）工作示意](/assets/images/circuits-100/gif/16-charge-pump.gif)
 
 **作用：** 用电容和二极管（或开关）产生更高或反相电压。
 
@@ -175,6 +239,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 17. ADC 电压轨采样分压
 
+![ADC 电压轨采样分压原理图](/assets/images/circuits-100/svg/17-adc-divider.svg)
+
+![ADC 电压轨采样分压工作示意](/assets/images/circuits-100/gif/17-adc-divider.gif)
+
 **作用：** 把电源电压缩放到 ADC 量程内。
 
 **用途：** 监测 12V/5V/电池电压。
@@ -184,6 +252,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 分压比留余量。加电容降低噪声并形成源阻抗。电阻太大则漏电流误差大，太小则耗电。
 
 ### 18. 晶体管恒流源
+
+![晶体管恒流源原理图](/assets/images/circuits-100/svg/18-current-source.svg)
+
+![晶体管恒流源工作示意](/assets/images/circuits-100/gif/18-current-source.gif)
 
 **作用：** 在一定电压范围内提供近似恒定的电流。
 
@@ -197,6 +269,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 19. TVS / ESD 防护
 
+![TVS / ESD 防护原理图](/assets/images/circuits-100/svg/19-tvs-esd.svg)
+
+![TVS / ESD 防护工作示意](/assets/images/circuits-100/gif/19-tvs-esd.gif)
+
 **作用：** 把端口上的静电或浪涌钳位到安全电压。
 
 **用途：** USB、按键、对外连接器、电源入口。
@@ -206,6 +282,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 工作电压要高于信号最大正常电压。器件越靠近连接器越好，地要低电感。ESD 与浪涌 TVS 的能量等级不同，不要混用。
 
 ### 20. 反接保护（二极管或 P-MOS）
+
+![反接保护（二极管或 P-MOS）原理图](/assets/images/circuits-100/svg/20-reverse-protect.svg)
+
+![反接保护（二极管或 P-MOS）工作示意](/assets/images/circuits-100/gif/20-reverse-protect.gif)
 
 **作用：** 电源极性接反时不损坏后级。
 
@@ -217,6 +297,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 21. 自恢复保险丝 / 熔断器
 
+![自恢复保险丝 / 熔断器原理图](/assets/images/circuits-100/svg/21-ptc-fuse.svg)
+
+![自恢复保险丝 / 熔断器工作示意](/assets/images/circuits-100/gif/21-ptc-fuse.gif)
+
 **作用：** 过流时断开或增阻，保护电源和走线。
 
 **用途：** USB 输入、对外 5V、电机驱动供电。
@@ -226,6 +310,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** PPTC 动作慢、自身有电阻压降，短路大电流仍要靠上游限制。一次性保险丝要考虑 I²t 和更换。
 
 ### 22. 磁珠 + 电容滤波
+
+![磁珠 + 电容滤波原理图](/assets/images/circuits-100/svg/22-bead-cap.svg)
+
+![磁珠 + 电容滤波工作示意](/assets/images/circuits-100/gif/22-bead-cap.gif)
 
 **作用：** 在高频段抑制数字或开关噪声。
 
@@ -237,6 +325,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 23. 共模电感（CMC）
 
+![共模电感（CMC）原理图](/assets/images/circuits-100/svg/23-cmc.svg)
+
+![共模电感（CMC）工作示意](/assets/images/circuits-100/gif/23-cmc.gif)
+
 **作用：** 抑制双线上的共模噪声，差模信号尽量通过。
 
 **用途：** USB D+/D−、CAN、以太网、开关电源输入。
@@ -246,6 +338,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 按阻抗和电流选型。差模漏感可辅助滤波，但过大影响高速眼图。贴近连接器放置。
 
 ### 24. 感性负载续流二极管
+
+![感性负载续流二极管原理图](/assets/images/circuits-100/svg/24-freewheel-diode.svg)
+
+![感性负载续流二极管工作示意](/assets/images/circuits-100/gif/24-freewheel-diode.gif)
 
 **作用：** 开关关断时为电感电流提供回路，保护开关管。
 
@@ -257,6 +353,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 25. USB D+/D− ESD 防护
 
+![USB D+/D− ESD 防护原理图](/assets/images/circuits-100/svg/25-usb-dp-esd.svg)
+
+![USB D+/D− ESD 防护工作示意](/assets/images/circuits-100/gif/25-usb-dp-esd.gif)
+
 **作用：** 保护 USB 数据引脚免受插拔静电损坏。
 
 **用途：** UVC 摄像头、USB-UART、任何对外 USB 口。
@@ -266,6 +366,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 必须用低电容 ESD 器件，常见放在连接器与 22Ω 电阻之间。D+/D− 等长、不开太大环。
 
 ### 26. 热插拔浪涌抑制（NTC）
+
+![热插拔浪涌抑制（NTC）原理图](/assets/images/circuits-100/svg/26-ntc-inrush.svg)
+
+![热插拔浪涌抑制（NTC）工作示意](/assets/images/circuits-100/gif/26-ntc-inrush.gif)
 
 **作用：** 限制插上电源瞬间对输入电容充电的浪涌。
 
@@ -277,6 +381,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 27. 过压钳位 / 晶闸管撬杠
 
+![过压钳位 / 晶闸管撬杠原理图](/assets/images/circuits-100/svg/27-crowbar.svg)
+
+![过压钳位 / 晶闸管撬杠工作示意](/assets/images/circuits-100/gif/27-crowbar.gif)
+
 **作用：** 电压超过阈值时把电源强行钳位或短路，迫使前级限流或熔断。
 
 **用途：** 可调电源输出保护、易被过压损坏的板级防护。
@@ -286,6 +394,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 撬杠必须配保险丝或限流，否则会烧板。普通齐纳只能吸收有限能量，不能替代撬杠。
 
 ### 28. 车载 12V 抛负载 TVS
+
+![车载 12V 抛负载 TVS原理图](/assets/images/circuits-100/svg/28-load-dump-tvs.svg)
+
+![车载 12V 抛负载 TVS工作示意](/assets/images/circuits-100/gif/28-load-dump-tvs.gif)
 
 **作用：** 吸收汽车发电机抛负载等高能量瞬态。
 
@@ -297,6 +409,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 29. GPIO 串联电阻 + 钳位
 
+![GPIO 串联电阻 + 钳位原理图](/assets/images/circuits-100/svg/29-gpio-clamp.svg)
+
+![GPIO 串联电阻 + 钳位工作示意](/assets/images/circuits-100/gif/29-gpio-clamp.gif)
+
 **作用：** 限制灌电流并把过压钳到电源轨。
 
 **用途：** 对外开关量、UART、按键、连接器上的 GPIO。
@@ -306,6 +422,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 电阻既限流也与引脚电容构成边沿变缓。不要让灌电流经芯片 ESD 二极管抬高电源，必要时用外部钳位。
 
 ### 30. 安规 Y 电容 / 机壳地与信号地
+
+![安规 Y 电容 / 机壳地与信号地原理图](/assets/images/circuits-100/svg/30-y-cap.svg)
+
+![安规 Y 电容 / 机壳地与信号地工作示意](/assets/images/circuits-100/gif/30-y-cap.gif)
 
 **作用：** 在机壳（保护地）与信号地之间提供高频回流，同时限制漏电流。
 
@@ -319,6 +439,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 31. 电压跟随器
 
+![电压跟随器原理图](/assets/images/circuits-100/svg/31-voltage-follower.svg)
+
+![电压跟随器工作示意](/assets/images/circuits-100/gif/31-voltage-follower.gif)
+
 **作用：** 单位增益缓冲，提高输入阻抗、降低输出阻抗。
 
 **用途：** ADC 缓冲、传感器隔离、分压后的驱动。
@@ -328,6 +452,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 选单位增益稳定的运放。容性负载可能振荡，可在输出加隔离电阻。
 
 ### 32. 同相放大器
+
+![同相放大器原理图](/assets/images/circuits-100/svg/32-noninverting-amp.svg)
+
+![同相放大器工作示意](/assets/images/circuits-100/gif/32-noninverting-amp.gif)
 
 **作用：** 按 1+Rf/Rg 放大且不反相。
 
@@ -339,6 +467,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 33. 反相放大器
 
+![反相放大器原理图](/assets/images/circuits-100/svg/33-inverting-amp.svg)
+
+![反相放大器工作示意](/assets/images/circuits-100/gif/33-inverting-amp.gif)
+
 **作用：** 按 −Rf/Rin 放大并反相，虚地为共模点。
 
 **用途：** 求和、反相、电平变换。
@@ -348,6 +480,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 输入阻抗≈Rin。同相端要有匹配电阻到参考；单电源时虚地要偏置。
 
 ### 34. 仪表放大器
+
+![仪表放大器原理图](/assets/images/circuits-100/svg/34-inst-amp.svg)
+
+![仪表放大器工作示意](/assets/images/circuits-100/gif/34-inst-amp.gif)
 
 **作用：** 高共模抑制地放大差分小信号。
 
@@ -359,6 +495,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 35. 带迟滞的比较器
 
+![带迟滞的比较器原理图](/assets/images/circuits-100/svg/35-hysteresis-comp.svg)
+
+![带迟滞的比较器工作示意](/assets/images/circuits-100/gif/35-hysteresis-comp.gif)
+
 **作用：** 输入越过阈值时翻转，迟滞防止抖动。
 
 **用途：** 过压/欠压检测、方波整形、过零比较。
@@ -368,6 +508,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 用比较器而非普通运放。开漏型要上拉；迟滞宽度按噪声和分辨率折中。
 
 ### 36. 施密特触发器
+
+![施密特触发器原理图](/assets/images/circuits-100/svg/36-schmitt.svg)
+
+![施密特触发器工作示意](/assets/images/circuits-100/gif/36-schmitt.gif)
 
 **作用：** 输入按双阈值整形为干净高低电平。
 
@@ -379,6 +523,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 37. RC 低通滤波器
 
+![RC 低通滤波器原理图](/assets/images/circuits-100/svg/37-rc-lpf.svg)
+
+![RC 低通滤波器工作示意](/assets/images/circuits-100/gif/37-rc-lpf.gif)
+
 **作用：** 衰减高于截止频率的成分。
 
 **用途：** ADC 抗混叠、PWM 平滑、电源后级。
@@ -388,6 +536,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 一阶 −20dB/dec。源和负载阻抗会改变截止频率；运放缓冲可隔离负载。
 
 ### 38. RC 高通滤波器
+
+![RC 高通滤波器原理图](/assets/images/circuits-100/svg/38-rc-hpf.svg)
+
+![RC 高通滤波器工作示意](/assets/images/circuits-100/gif/38-rc-hpf.gif)
 
 **作用：** 衰减低于截止频率的成分，隔离直流。
 
@@ -399,6 +551,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 39. 萨伦-基有源低通
 
+![萨伦-基有源低通原理图](/assets/images/circuits-100/svg/39-sallen-key.svg)
+
+![萨伦-基有源低通工作示意](/assets/images/circuits-100/gif/39-sallen-key.gif)
+
 **作用：** 二阶低通，用运放得到更好的滚降。
 
 **用途：** 音频、测量通道抗混叠。
@@ -408,6 +564,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 运放带宽要远高于 fc。Q 值过高易振；单位增益型最常用。
 
 ### 40. 峰值检波器
+
+![峰值检波器原理图](/assets/images/circuits-100/svg/40-peak-detector.svg)
+
+![峰值检波器工作示意](/assets/images/circuits-100/gif/40-peak-detector.gif)
 
 **作用：** 抓住并保持输入波形的峰值。
 
@@ -419,6 +579,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 41. 精密整流器
 
+![精密整流器原理图](/assets/images/circuits-100/svg/41-precision-rectifier.svg)
+
+![精密整流器工作示意](/assets/images/circuits-100/gif/41-precision-rectifier.gif)
+
 **作用：** 几乎无二极管压降的绝对值或半波整流。
 
 **用途：** 小信号交流测量、有效值前级。
@@ -428,6 +592,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 运放转换速率和恢复要跟上频率。反馈环路在二极管开关时易振，注意补偿。
 
 ### 42. 积分器
+
+![积分器原理图](/assets/images/circuits-100/svg/42-integrator.svg)
+
+![积分器工作示意](/assets/images/circuits-100/gif/42-integrator.gif)
 
 **作用：** 输出与输入对时间的积分成正比。
 
@@ -439,6 +607,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 43. 豪兰（Howland）电流源
 
+![豪兰（Howland）电流源原理图](/assets/images/circuits-100/svg/43-howland.svg)
+
+![豪兰（Howland）电流源工作示意](/assets/images/circuits-100/gif/43-howland.gif)
+
 **作用：** 用运放把电压变成可驱动接地负载的电流。
 
 **用途：** 激励电桥、给传感器注入电流。
@@ -448,6 +620,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 四只电阻匹配决定输出阻抗。负载含容时可能不稳定。
 
 ### 44. 惠斯通电桥
+
+![惠斯通电桥原理图](/assets/images/circuits-100/svg/44-wheatstone.svg)
+
+![惠斯通电桥工作示意](/assets/images/circuits-100/gif/44-wheatstone.gif)
 
 **作用：** 把电阻变化变成差分电压。
 
@@ -459,6 +635,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 45. NTC 分压测温
 
+![NTC 分压测温原理图](/assets/images/circuits-100/svg/45-ntc-temp.svg)
+
+![NTC 分压测温工作示意](/assets/images/circuits-100/gif/45-ntc-temp.gif)
+
 **作用：** 热敏电阻与固定电阻分压，供 ADC 计算温度。
 
 **用途：** 电池、MOS、镜头、环境温度。
@@ -468,6 +648,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 分压电阻靠近 NTC 中点以提高分辨率。查表或 Steinhart-Hart；注意自热。
 
 ### 46. 跨阻放大器（光电二极管）
+
+![跨阻放大器（光电二极管）原理图](/assets/images/circuits-100/svg/46-tia.svg)
+
+![跨阻放大器（光电二极管）工作示意](/assets/images/circuits-100/gif/46-tia.gif)
 
 **作用：** 把光电流转换成电压。
 
@@ -479,6 +663,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 47. 555 无稳态振荡
 
+![555 无稳态振荡原理图](/assets/images/circuits-100/svg/47-555-astable.svg)
+
+![555 无稳态振荡工作示意](/assets/images/circuits-100/gif/47-555-astable.gif)
+
 **作用：** 产生方波，频率由 R 和 C 决定。
 
 **用途：** 简单时钟、闪灯、蜂鸣器驱动、备用振荡。
@@ -488,6 +676,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 555 电流尖峰大，要就近去耦。CMOS 版更省电；占空比受充放电路径限制。
 
 ### 48. 模拟开关前端
+
+![模拟开关前端原理图](/assets/images/circuits-100/svg/48-analog-mux.svg)
+
+![模拟开关前端工作示意](/assets/images/circuits-100/gif/48-analog-mux.gif)
 
 **作用：** 多路模拟信号分时进入 ADC 或运放。
 
@@ -499,6 +691,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 49. 采样保持
 
+![采样保持原理图](/assets/images/circuits-100/svg/49-sample-hold.svg)
+
+![采样保持工作示意](/assets/images/circuits-100/gif/49-sample-hold.gif)
+
 **作用：** 在保持阶段冻结模拟电压。
 
 **用途：** 多通道同步采样、ADC 前级。
@@ -508,6 +704,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 保持电容要低漏电。开关电荷注入造成台阶；运放偏流会倾斜。
 
 ### 50. 麦克风前置放大
+
+![麦克风前置放大原理图](/assets/images/circuits-100/svg/50-mic-preamp.svg)
+
+![麦克风前置放大工作示意](/assets/images/circuits-100/gif/50-mic-preamp.gif)
 
 **作用：** 把驻极体或 MEMS 微弱信号放大到线路/ADC 电平。
 
@@ -521,6 +721,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 51. RC 上电复位
 
+![RC 上电复位原理图](/assets/images/circuits-100/svg/51-rc-por.svg)
+
+![RC 上电复位工作示意](/assets/images/circuits-100/gif/51-rc-por.gif)
+
 **作用：** 上电时用 RC 延迟把复位脚拉一段时间。
 
 **用途：** 简单 MCU 复位，或作监督芯片的补充。
@@ -530,6 +734,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 阈值和时间随电源上升速度变化，不可靠场合请用专用 POR。可加二极管快速放电。
 
 ### 52. 皮尔斯晶体振荡
+
+![皮尔斯晶体振荡原理图](/assets/images/circuits-100/svg/52-pierce-xtal.svg)
+
+![皮尔斯晶体振荡工作示意](/assets/images/circuits-100/gif/52-pierce-xtal.gif)
 
 **作用：** MCU 或时钟芯片与晶体、负载电容组成稳定时钟。
 
@@ -541,6 +749,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 53. RC 振荡器
 
+![RC 振荡器原理图](/assets/images/circuits-100/svg/53-rc-osc.svg)
+
+![RC 振荡器工作示意](/assets/images/circuits-100/gif/53-rc-osc.gif)
+
 **作用：** 用电阻电容产生不十分精确的时钟。
 
 **用途：** 低精度时序、施密特振荡、不需要晶体的场合。
@@ -550,6 +762,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 温度和电源影响大，不适合 USB 设备时钟或精确波特率。
 
 ### 54. 按键去抖（RC + 施密特）
+
+![按键去抖（RC + 施密特）原理图](/assets/images/circuits-100/svg/54-debounce.svg)
+
+![按键去抖（RC + 施密特）工作示意](/assets/images/circuits-100/gif/54-debounce.gif)
 
 **作用：** 滤掉机械按键的抖动。
 
@@ -561,6 +777,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 55. I2C 上拉 / 开漏
 
+![I2C 上拉 / 开漏原理图](/assets/images/circuits-100/svg/55-i2c-pullup.svg)
+
+![I2C 上拉 / 开漏工作示意](/assets/images/circuits-100/gif/55-i2c-pullup.gif)
+
 **作用：** 给 SCL/SDA 提供高电平，器件只能把总线拉低。
 
 **用途：** 所有 I2C 器件互连。
@@ -570,6 +790,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 上拉太弱则边沿慢，太强则灌电流不够。1MHz 要更强上拉和良好布线；总线电容是关键。
 
 ### 56. MOSFET 双向电平转换
+
+![MOSFET 双向电平转换原理图](/assets/images/circuits-100/svg/56-mosfet-level-shift.svg)
+
+![MOSFET 双向电平转换工作示意](/assets/images/circuits-100/gif/56-mosfet-level-shift.gif)
 
 **作用：** 开漏总线在两个电压域之间双向转换。
 
@@ -581,6 +805,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 57. 单向电平转换
 
+![单向电平转换原理图](/assets/images/circuits-100/svg/57-unidirectional-level.svg)
+
+![单向电平转换工作示意](/assets/images/circuits-100/gif/57-unidirectional-level.gif)
+
 **作用：** 把一边的推挽信号变到另一电压域。
 
 **用途：** UART、SPI、复位、使能脚。
@@ -590,6 +818,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 方向固定。降压可用电阻分压或 MOSFET，升压需缓冲或专用芯片；SPI 时钟注意边沿和阈值。
 
 ### 58. 开集电极 / 开漏驱动
+
+![开集电极 / 开漏驱动原理图](/assets/images/circuits-100/svg/58-open-drain.svg)
+
+![开集电极 / 开漏驱动工作示意](/assets/images/circuits-100/gif/58-open-drain.gif)
 
 **作用：** 用晶体管把信号拉到地，高电平由外上拉或负载供电决定。
 
@@ -601,6 +833,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 59. 推挽栅极驱动
 
+![推挽栅极驱动原理图](/assets/images/circuits-100/svg/59-totem-pole-drive.svg)
+
+![推挽栅极驱动工作示意](/assets/images/circuits-100/gif/59-totem-pole-drive.gif)
+
 **作用：** 提供充放电电流以快速开关功率 MOS。
 
 **用途：** Buck 同步管、电机半桥、大功率 LED 开关。
@@ -610,6 +846,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 栅极电阻抑制振铃。有时要分开充放电路径；注意米勒平台和自举（高边）。
 
 ### 60. 看门狗喂狗
+
+![看门狗喂狗原理图](/assets/images/circuits-100/svg/60-watchdog.svg)
+
+![看门狗喂狗工作示意](/assets/images/circuits-100/gif/60-watchdog.gif)
 
 **作用：** 周期性触发看门狗，程序跑飞则复位。
 
@@ -621,6 +861,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 61. GPIO 驱动 LED
 
+![GPIO 驱动 LED原理图](/assets/images/circuits-100/svg/61-gpio-led.svg)
+
+![GPIO 驱动 LED工作示意](/assets/images/circuits-100/gif/61-gpio-led.gif)
+
 **作用：** 用电阻限制电流点亮指示灯。
 
 **用途：** 电源指示、状态灯、简单人机界面。
@@ -630,6 +874,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 计算 I=(Vio-Vf)/R。灌电流或拉电流不要超过引脚限额，多灯用晶体管。
 
 ### 62. 74xx 缓冲 / 收发器
+
+![74xx 缓冲 / 收发器原理图](/assets/images/circuits-100/svg/62-bus-transceiver.svg)
+
+![74xx 缓冲 / 收发器工作示意](/assets/images/circuits-100/gif/62-bus-transceiver.gif)
 
 **作用：** 增强驱动、隔离总线或双向转接。
 
@@ -641,6 +889,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 63. 移位寄存器
 
+![移位寄存器原理图](/assets/images/circuits-100/svg/63-shift-register.svg)
+
+![移位寄存器工作示意](/assets/images/circuits-100/gif/63-shift-register.gif)
+
 **作用：** 用少量 GPIO 扩展出并行输出或并行输入。
 
 **用途：** 数码管、大量 LED、面板指示。
@@ -651,6 +903,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 64. SWD / JTAG 上拉与复位
 
+![SWD / JTAG 上拉与复位原理图](/assets/images/circuits-100/svg/64-swd-jtag.svg)
+
+![SWD / JTAG 上拉与复位工作示意](/assets/images/circuits-100/gif/64-swd-jtag.gif)
+
 **作用：** 调试口的偏置和复位，保证调试器可靠连接。
 
 **用途：** 生产烧录、在线调试。
@@ -660,6 +916,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** SWDIO 通常上拉，SWCLK 常下拉或按芯片手册。NRST 上拉加小电容；对外测试点注意 ESD。
 
 ### 65. 时钟扇出与串联端接
+
+![时钟扇出与串联端接原理图](/assets/images/circuits-100/svg/65-clock-series-term.svg)
+
+![时钟扇出与串联端接工作示意](/assets/images/circuits-100/gif/65-clock-series-term.gif)
 
 **作用：** 减小反射，把时钟干净地送到一个或多个负载。
 
@@ -673,6 +933,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 66. UART TTL 互连
 
+![UART TTL 互连原理图](/assets/images/circuits-100/svg/66-uart-ttl.svg)
+
+![UART TTL 互连工作示意](/assets/images/circuits-100/gif/66-uart-ttl.gif)
+
 **作用：** 异步串口按 TTL/CMOS 电平直接相连。
 
 **用途：** MCU 调试、模组、USB-UART 中 MCU 一侧。
@@ -682,6 +946,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** TX/RX 交叉，必须共地。电压域不同要电平转换；可加串联电阻和 ESD。
 
 ### 67. USB-UART 转接（CDC）
+
+![USB-UART 转接（CDC）原理图](/assets/images/circuits-100/svg/67-usb-uart.svg)
+
+![USB-UART 转接（CDC）工作示意](/assets/images/circuits-100/gif/67-usb-uart.gif)
 
 **作用：** 把 USB 转成 MCU 可用的 UART，电脑侧呈现为虚拟串口。
 
@@ -693,6 +961,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 68. RS-232 收发器
 
+![RS-232 收发器原理图](/assets/images/circuits-100/svg/68-rs232.svg)
+
+![RS-232 收发器工作示意](/assets/images/circuits-100/gif/68-rs232.gif)
+
 **作用：** 在 TTL 与正负 12V 级 RS-232 电平之间转换。
 
 **用途：** 工控、旧设备、调试控制台。
@@ -702,6 +974,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 电荷泵电容按手册。电缆很长时注意 ESD 和浪涌；不要与 TTL 直接互插。
 
 ### 69. RS-485 收发（终端与失效保护）
+
+![RS-485 收发（终端与失效保护）原理图](/assets/images/circuits-100/svg/69-rs485.svg)
+
+![RS-485 收发（终端与失效保护）工作示意](/assets/images/circuits-100/gif/69-rs485.gif)
 
 **作用：** 差分半双工远距离串行总线。
 
@@ -713,6 +989,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 70. I2C EEPROM 接法
 
+![I2C EEPROM 接法原理图](/assets/images/circuits-100/svg/70-i2c-eeprom.svg)
+
+![I2C EEPROM 接法工作示意](/assets/images/circuits-100/gif/70-i2c-eeprom.gif)
+
 **作用：** 非易失存储，挂在 I2C 总线上。
 
 **用途：** 配置、校准、序列号、EDID 一类数据。
@@ -722,6 +1002,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 地址脚 A0-A2 接死。WP 要有确定电平；上拉共享；写周期时不要掉电。
 
 ### 71. SPI Flash 接法
+
+![SPI Flash 接法原理图](/assets/images/circuits-100/svg/71-spi-flash.svg)
+
+![SPI Flash 接法工作示意](/assets/images/circuits-100/gif/71-spi-flash.gif)
 
 **作用：** 高速非易失存储，用于固件、资源、文件系统。
 
@@ -733,6 +1017,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 72. USB 2.0 设备口
 
+![USB 2.0 设备口原理图](/assets/images/circuits-100/svg/72-usb2-device.svg)
+
+![USB 2.0 设备口工作示意](/assets/images/circuits-100/gif/72-usb2-device.gif)
+
 **作用：** 设备侧 USB 连接：供电、差分数据、枚举上拉与 ESD。
 
 **用途：** UVC 摄像头、CDC 设备、自定义 USB 外设。
@@ -742,6 +1030,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 全速 D+ 接 1.5k 到 3.3V（很多 PHY 内部已做）。系列 22Ω；ESD 靠近插座；高速时钟精度要够。
 
 ### 73. USB-C CC Rp/Rd
+
+![USB-C CC Rp/Rd原理图](/assets/images/circuits-100/svg/73-usbc-cc.svg)
+
+![USB-C CC Rp/Rd工作示意](/assets/images/circuits-100/gif/73-usbc-cc.gif)
 
 **作用：** 通过 CC 脚声明角色和默认电流，完成插入检测。
 
@@ -753,6 +1045,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 74. CAN 收发器与终端
 
+![CAN 收发器与终端原理图](/assets/images/circuits-100/svg/74-can.svg)
+
+![CAN 收发器与终端工作示意](/assets/images/circuits-100/gif/74-can.gif)
+
 **作用：** 把控制器的 TXD/RXD 变成 CANH/CANL 差分总线。
 
 **用途：** 汽车、CarPlay 相关车身网络、工业 CAN。
@@ -762,6 +1058,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 终端 120Ω 在总线两端。可用 60+60 分压终端并电容到地；加 TVS 与可选 CMC。
 
 ### 75. LIN 收发器
+
+![LIN 收发器原理图](/assets/images/circuits-100/svg/75-lin.svg)
+
+![LIN 收发器工作示意](/assets/images/circuits-100/gif/75-lin.gif)
 
 **作用：** 单总线车载串行接口，主节点提供上拉。
 
@@ -773,6 +1073,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 76. I2S 与音频编解码
 
+![I2S 与音频编解码原理图](/assets/images/circuits-100/svg/76-i2s-codec.svg)
+
+![I2S 与音频编解码工作示意](/assets/images/circuits-100/gif/76-i2s-codec.gif)
+
 **作用：** 数字音频进出 codec。
 
 **用途：** 对讲、提示音、记录。
@@ -782,6 +1086,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** MCLK/BCLK/LRCK/SD 尽量短并参照地。主从角色要一致；模拟与数字地在一点汇；codec 模拟电源要干净。
 
 ### 77. 1-Wire 总线
+
+![1-Wire 总线原理图](/assets/images/circuits-100/svg/77-one-wire.svg)
+
+![1-Wire 总线工作示意](/assets/images/circuits-100/gif/77-one-wire.gif)
 
 **作用：** 单线（加地）半双工，上拉开漏通信。
 
@@ -793,6 +1101,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 78. microSD 接口
 
+![microSD 接口原理图](/assets/images/circuits-100/svg/78-microsd.svg)
+
+![microSD 接口工作示意](/assets/images/circuits-100/gif/78-microsd.gif)
+
 **作用：** 把 SD 卡接到 MCU/SoC 的 SDIO 或 SPI。
 
 **用途：** 录像、日志、固件。
@@ -802,6 +1114,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** VDD 去耦靠近卡座。CMD/D/CLK 串 22-33Ω；注意 3.3V 与 1.8V 切换（UHS）；加 ESD。
 
 ### 79. 以太网网络变压器（10/100）
+
+![以太网网络变压器（10/100）原理图](/assets/images/circuits-100/svg/79-ethernet-magnetics.svg)
+
+![以太网网络变压器（10/100）工作示意](/assets/images/circuits-100/gif/79-ethernet-magnetics.gif)
 
 **作用：** 隔离并耦合 PHY 与 RJ45，抑制共模。
 
@@ -813,6 +1129,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 80. RMII / 以太网 PHY 与 MAC
 
+![RMII / 以太网 PHY 与 MAC原理图](/assets/images/circuits-100/svg/80-rmii.svg)
+
+![RMII / 以太网 PHY 与 MAC工作示意](/assets/images/circuits-100/gif/80-rmii.gif)
+
 **作用：** MAC 与 PHY 之间的时钟和数据连接。
 
 **用途：** SoC 上网口。
@@ -822,6 +1142,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** REF_CLK 50MHz 走线要短或按源端端接。MDC/MDIO 上拉；复位释放时序；模拟电源去耦。
 
 ### 81. PWM 舵机驱动
+
+![PWM 舵机驱动原理图](/assets/images/circuits-100/svg/81-pwm-servo.svg)
+
+![PWM 舵机驱动工作示意](/assets/images/circuits-100/gif/81-pwm-servo.gif)
 
 **作用：** 用 50Hz 左右 PWM 脉宽控制舵机角度。
 
@@ -833,6 +1157,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 82. MOSFET 半桥
 
+![MOSFET 半桥原理图](/assets/images/circuits-100/svg/82-half-bridge.svg)
+
+![MOSFET 半桥工作示意](/assets/images/circuits-100/gif/82-half-bridge.gif)
+
 **作用：** 在两个开关之间产生对地的驱动电压，可做电机或同步整流的一臂。
 
 **用途：** 直流电机单向/制动、同步 Buck 一臂、逆变器一桥臂。
@@ -842,6 +1170,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 死区防止直通。高边需要自举或隔离驱动；续流路径与布局关键。
 
 ### 83. H 桥电机驱动
+
+![H 桥电机驱动原理图](/assets/images/circuits-100/svg/83-h-bridge.svg)
+
+![H 桥电机驱动工作示意](/assets/images/circuits-100/gif/83-h-bridge.gif)
 
 **作用：** 四开关实现直流电机正反转和制动。
 
@@ -853,6 +1185,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 84. USB 高速 PHY 外围
 
+![USB 高速 PHY 外围原理图](/assets/images/circuits-100/svg/84-usb-hs-phy.svg)
+
+![USB 高速 PHY 外围工作示意](/assets/images/circuits-100/gif/84-usb-hs-phy.gif)
+
 **作用：** 高速 USB 设备 PHY 的电源、晶体、差分和 ESD 接法。CDC ECM 等协议在此物理层之上。
 
 **用途：** UVC 高带宽摄像头、USB 网卡、高速外设。
@@ -862,6 +1198,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 时钟精度和抖动关键（常见 12/24/26MHz，ppm 要满足 PHY）。AVDD/DVDD 分开去耦；DP/DM 等长并加低电容 ESD。
 
 ### 85. CVBS 模拟视频输入
+
+![CVBS 模拟视频输入原理图](/assets/images/circuits-100/svg/85-cvbs.svg)
+
+![CVBS 模拟视频输入工作示意](/assets/images/circuits-100/gif/85-cvbs.gif)
 
 **作用：** 75Ω 端接并交流耦合单端视频。
 
@@ -875,6 +1215,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 86. LED 恒流驱动
 
+![LED 恒流驱动原理图](/assets/images/circuits-100/svg/86-led-cc.svg)
+
+![LED 恒流驱动工作示意](/assets/images/circuits-100/gif/86-led-cc.gif)
+
 **作用：** 以恒定电流点亮 LED，亮度稳定。
 
 **用途：** 指示灯串、红外补光、简单照明。
@@ -884,6 +1228,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 线性恒流发热大。开关恒流要注意电感电流和 EMI；核算 LED 正向压降余量。
 
 ### 87. MOSFET PWM 调光
+
+![MOSFET PWM 调光原理图](/assets/images/circuits-100/svg/87-pwm-dim.svg)
+
+![MOSFET PWM 调光工作示意](/assets/images/circuits-100/gif/87-pwm-dim.gif)
 
 **作用：** 用 PWM 开关 LED 电流以调节平均亮度。
 
@@ -895,6 +1243,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 88. 继电器 + 续流
 
+![继电器 + 续流原理图](/assets/images/circuits-100/svg/88-relay.svg)
+
+![继电器 + 续流工作示意](/assets/images/circuits-100/gif/88-relay.gif)
+
 **作用：** 用低电压 GPIO（经晶体管）控制机械继电器触点。
 
 **用途：** 交流负载、隔离开关、汽车负载。
@@ -904,6 +1256,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 线圈必须并联续流二极管。触点按交流/直流容量选，直流熄弧更难。
 
 ### 89. 电磁阀 / 螺线管驱动
+
+![电磁阀 / 螺线管驱动原理图](/assets/images/circuits-100/svg/89-solenoid.svg)
+
+![电磁阀 / 螺线管驱动工作示意](/assets/images/circuits-100/gif/89-solenoid.gif)
 
 **作用：** 给线圈通断电流以产生机械动作。
 
@@ -915,6 +1271,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 90. 压电蜂鸣器驱动
 
+![压电蜂鸣器驱动原理图](/assets/images/circuits-100/svg/90-piezo-buzzer.svg)
+
+![压电蜂鸣器驱动工作示意](/assets/images/circuits-100/gif/90-piezo-buzzer.gif)
+
 **作用：** 用方波驱动压电片发声。
 
 **用途：** 提示音、报警。
@@ -924,6 +1284,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 压电呈容性，驱动器要能充放电。有源蜂鸣器只需直流通断；可加推挽提高音量。
 
 ### 91. 直流风扇与转速反馈
+
+![直流风扇与转速反馈原理图](/assets/images/circuits-100/svg/91-dc-fan.svg)
+
+![直流风扇与转速反馈工作示意](/assets/images/circuits-100/gif/91-dc-fan.gif)
 
 **作用：** 给风扇供电或调速，并读取 FG 或 PWM 反馈。
 
@@ -935,6 +1299,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 92. 步进电机（双极）驱动
 
+![步进电机（双极）驱动原理图](/assets/images/circuits-100/svg/92-stepper.svg)
+
+![步进电机（双极）驱动工作示意](/assets/images/circuits-100/gif/92-stepper.gif)
+
 **作用：** 两相线圈按序通电使电机步进。
 
 **用途：** 云台、调焦、精密位移。
@@ -944,6 +1312,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 实际多用步进驱动芯片做电流斩波。续流和电流设定电阻关键；与 MCU 用 STEP/DIR 连接。
 
 ### 93. 霍尔传感器接法
+
+![霍尔传感器接法原理图](/assets/images/circuits-100/svg/93-hall.svg)
+
+![霍尔传感器接法工作示意](/assets/images/circuits-100/gif/93-hall.gif)
 
 **作用：** 检测磁场或磁钢位置，输出数字或模拟信号。
 
@@ -955,6 +1327,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 94. 热释电（PIR）探头
 
+![热释电（PIR）探头原理图](/assets/images/circuits-100/svg/94-pir.svg)
+
+![热释电（PIR）探头工作示意](/assets/images/circuits-100/gif/94-pir.gif)
+
 **作用：** 检测人体红外变化，输出报警电平。
 
 **用途：** 人体感应灯、安防。
@@ -964,6 +1340,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 模块常已含放大器。本身怕风和热源；电源要干净；输出可能是 3.3V 逻辑。
 
 ### 95. 检流放大器 + 分流器
+
+![检流放大器 + 分流器原理图](/assets/images/circuits-100/svg/95-current-amp.svg)
+
+![检流放大器 + 分流器工作示意](/assets/images/circuits-100/gif/95-current-amp.gif)
 
 **作用：** 把分流器微伏到毫伏级压差放大到 ADC 范围。
 
@@ -975,6 +1355,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 96. 窗口电压监测
 
+![窗口电压监测原理图](/assets/images/circuits-100/svg/96-window-monitor.svg)
+
+![窗口电压监测工作示意](/assets/images/circuits-100/gif/96-window-monitor.gif)
+
 **作用：** 电压落在上下限之外时告警或复位。
 
 **用途：** 电池窗口、电源合格检测。
@@ -984,6 +1368,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 两个比较器或专用窗口监督芯片。要有迟滞；输出线与可开漏。
 
 ### 97. 温湿度数字传感器
+
+![温湿度数字传感器原理图](/assets/images/circuits-100/svg/97-th-sensor.svg)
+
+![温湿度数字传感器工作示意](/assets/images/circuits-100/gif/97-th-sensor.gif)
 
 **作用：** I2C（或单总线）读取温度和湿度。
 
@@ -995,6 +1383,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 98. 加速度计 I2C 接法
 
+![加速度计 I2C 接法原理图](/assets/images/circuits-100/svg/98-accel-i2c.svg)
+
+![加速度计 I2C 接法工作示意](/assets/images/circuits-100/gif/98-accel-i2c.gif)
+
 **作用：** 读取三轴加速度，用于姿态或振动。
 
 **用途：** 跌落检测、防抖、姿态粗测。
@@ -1005,6 +1397,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 
 ### 99. 光耦隔离
 
+![光耦隔离原理图](/assets/images/circuits-100/svg/99-optocoupler.svg)
+
+![光耦隔离工作示意](/assets/images/circuits-100/gif/99-optocoupler.gif)
+
 **作用：** 用光把两边信号隔离，切断地环路。
 
 **用途：** 开关量输入、隔离 UART 预驱、继电器反馈、强电检测。
@@ -1014,6 +1410,10 @@ tags: [电路, 硬件, 电源, EMC, 模拟电路, 数字电路, 接口]
 **注意：** 注意 CTR 和速度。输入要限流；输出开集电极要上拉；隔离距离和隔离电源配套。
 
 ### 100. 隔离电源模块接法
+
+![隔离电源模块接法原理图](/assets/images/circuits-100/svg/100-isolated-dcdc.svg)
+
+![隔离电源模块接法工作示意](/assets/images/circuits-100/gif/100-isolated-dcdc.gif)
 
 **作用：** 为隔离侧提供独立电源，并处理好隔离电容和返回路径。
 
